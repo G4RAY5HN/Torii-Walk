@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Step Through the Torii: A Shinto Shrine Exhibit</title>
+<link rel="stylesheet" href="exhibit.css">
+<link rel="stylesheet" href="maximal.css">
+<script src="https://artifactcdn.diabrowser.engineering/ajax/libs/gsap/gsap.min.js"></script>
+<script src="https://artifactcdn.diabrowser.engineering/ajax/libs/tone/Tone.min.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="brand"><b>神社</b> Jinja</div>
+  <button class="display-btn" id="displayBtn" title="Auto-plays the whole exhibit on a loop">▶ Display mode</button>
+</div>
+<nav class="lanterns" id="lanterns" aria-label="Sections"></nav>
+
+<!-- HERO -->
+<section class="hero stop" data-title="Welcome" id="hero">
+  <div class="kanji-bg">神</div>
+  <div class="hero-art" id="heroArt">
+    <svg viewBox="0 0 400 270" role="img" aria-label="A vermilion torii gate in front of a rising sun">
+      <circle class="sun" cx="200" cy="118" r="104" fill="#c73a1f" opacity=".13"/>
+      <circle class="sun" cx="200" cy="118" r="70" fill="#c73a1f" opacity=".14"/>
+      <path id="pillarL" d="M94 74 L118 74 L121 250 L91 250 Z" fill="#c73a1f"/>
+      <path id="pillarR" d="M282 74 L306 74 L309 250 L279 250 Z" fill="#c73a1f"/>
+      <rect id="baseL" x="85" y="244" width="42" height="14" fill="#1d1915"/>
+      <rect id="baseR" x="273" y="244" width="42" height="14" fill="#1d1915"/>
+      <rect id="nuki" x="58" y="108" width="284" height="15" fill="#c73a1f"/>
+      <rect id="gakuzuka" x="190" y="80" width="20" height="30" fill="#c73a1f"/>
+      <rect id="shimaki" x="42" y="66" width="316" height="14" fill="#c73a1f"/>
+      <path id="kasagi" d="M14 50 Q200 22 386 50 L378 68 Q200 46 22 68 Z" fill="#1d1915"/>
+      <line x1="10" y1="258" x2="390" y2="258" stroke="#1d1915" stroke-width="1" opacity=".3"/>
+    </svg>
+  </div>
+  <h1><span class="line" data-split>Step through</span><span class="line" data-split>the torii</span></h1>
+  <p class="hero-sub">A walk through a Shinto shrine, from the gate to the hidden sanctuary, and why these places still matter in Japan today.</p>
+  <div class="hero-cta"><span>Scroll to walk the path</span><span class="arrow"></span></div>
+</section>
+
+<!-- 1 TORII -->
+<section class="stop" data-title="Torii" id="torii">
+  <div class="kanji-bg">鳥居</div>
+  <div class="stop-inner">
+    <div class="art">
+      <svg viewBox="0 0 400 360" aria-hidden="true">
+        <line data-draw x1="200" y1="10" x2="200" y2="330" stroke="#1d1915" stroke-width="1.5" stroke-dasharray="6 8"/>
+        <text data-pop x="96" y="350" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="13" letter-spacing="2" fill="#8b7f71">EVERYDAY WORLD</text>
+        <text data-pop x="304" y="350" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="13" letter-spacing="2" fill="#c73a1f">WORLD OF THE KAMI</text>
+        <g data-pop>
+          <path d="M44 82 Q200 54 356 82 L349 98 Q200 78 51 98 Z" fill="#1d1915"/>
+          <rect x="68" y="96" width="264" height="12" fill="#c73a1f"/>
+          <rect x="82" y="140" width="236" height="13" fill="#c73a1f"/>
+          <path d="M108 104 L128 104 L131 300 L105 300 Z" fill="#c73a1f"/>
+          <path d="M272 104 L292 104 L295 300 L269 300 Z" fill="#c73a1f"/>
+          <rect x="100" y="296" width="36" height="12" fill="#1d1915"/>
+          <rect x="264" y="296" width="36" height="12" fill="#1d1915"/>
+        </g>
+        <g class="sparkle" fill="#b48a3c">
+          <circle cx="250" cy="200" r="3"/><circle cx="230" cy="240" r="2"/><circle cx="262" cy="160" r="2.5"/><circle cx="240" cy="280" r="2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="text">
+      <div class="eyebrow" data-up>Stop 1 <i>鳥居</i> Torii</div>
+      <h2 data-split>The gate between two worlds</h2>
+      <p class="lede" data-up>The torii marks where the everyday world ends and the sacred space of the kami begins. Kami are Shinto spirits: nature, ancestors, even famous people.</p>
+      <ul class="facts">
+        <li data-up>It has <b>no doors</b>, so a shrine is always open.</li>
+        <li data-up>Fushimi Inari's path is lined with <b>more than 10,000</b> red torii.</li>
+      </ul>
+      <div class="model-chip" data-up>On the model: find the gate at the entrance</div>
+      <p class="src" data-up>Sources: BBC Religions, Tabimawari</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 KOMAINU -->
+<section class="stop flip" data-title="Komainu" id="komainu">
+  <div class="kanji-bg">狛犬</div>
+  <div class="stop-inner">
+    <div class="art">
+      <svg viewBox="0 0 400 380" aria-hidden="true">
+        <defs>
+          <g id="lion">
+            <rect x="-58" y="-40" width="116" height="40" fill="#8d867a"/>
+            <rect x="-50" y="-52" width="100" height="14" fill="#7d766b"/>
+            <path d="M-40 -52 Q-48 -128 -6 -152 Q30 -160 42 -122 L46 -52 Z" fill="#aaa296"/>
+            <circle cx="-44" cy="-104" r="15" fill="#978f82"/>
+            <rect x="12" y="-112" width="18" height="60" fill="#9b9387"/>
+            <circle cx="-24" cy="-192" r="13" fill="#978f82"/><circle cx="4" cy="-210" r="13" fill="#978f82"/>
+            <circle cx="34" cy="-194" r="13" fill="#978f82"/><circle cx="-32" cy="-164" r="13" fill="#978f82"/>
+            <circle cx="42" cy="-164" r="13" fill="#978f82"/>
+            <circle cx="6" cy="-172" r="34" fill="#b5ada0"/>
+            <circle cx="20" cy="-178" r="4.5" fill="#1d1915"/>
+            <path d="M18 -156 Q30 -150 38 -160" stroke="#1d1915" stroke-width="3" fill="none"/>
+          </g>
+        </defs>
+        <g data-pop><use href="#lion" transform="translate(100 350)"/></g>
+        <g data-pop><use href="#lion" transform="translate(300 350) scale(-1 1)"/></g>
+        <g class="wisp" fill="#1d1915" opacity=".25">
+          <circle cx="200" cy="120" r="10"/><circle cx="185" cy="170" r="7"/><circle cx="215" cy="210" r="8"/>
+        </g>
+        <line x1="20" y1="350" x2="380" y2="350" stroke="#1d1915" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="text">
+      <div class="eyebrow" data-up>Stop 2 <i>狛犬</i> Komainu</div>
+      <h2 data-split>The guardians</h2>
+      <p class="lede" data-up>A pair of lion-dog statues sits on either side of the entrance. Their job is to keep evil spirits away.</p>
+      <ul class="facts">
+        <li data-up>At <b>Inari shrines</b> the guardians are foxes, the messengers of Inari, kami of rice.</li>
+        <li data-up>Komainu, the torii and the big bell are the easiest ways to tell a <b>shrine</b> from a Buddhist <b>temple</b>.</li>
+      </ul>
+      <div class="model-chip" data-up>On the model: spot the two guardians</div>
+      <p class="src" data-up>Sources: BBC Religions, japan-guide, RISE</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 TEMIZUYA -->
+<section class="stop" data-title="Temizuya" id="temizuya">
+  <div class="kanji-bg">手水</div>
+  <div class="stop-inner">
+    <div class="art">
+      <svg viewBox="0 0 400 360" aria-hidden="true">
+        <path data-pop d="M30 128 L200 60 L370 128 L350 140 L200 82 L50 140 Z" fill="#1d1915"/>
+        <rect data-pop x="78" y="134" width="13" height="200" fill="#c73a1f"/>
+        <rect data-pop x="309" y="134" width="13" height="200" fill="#c73a1f"/>
+        <line data-draw x1="96" y1="204" x2="182" y2="232" stroke="#5d7449" stroke-width="11" stroke-linecap="round"/>
+        <g id="drops" fill="#6fa8bd">
+          <circle class="drop" cx="186" cy="240" r="4"/><circle class="drop" cx="186" cy="240" r="3.5"/><circle class="drop" cx="186" cy="240" r="3"/>
+        </g>
+        <rect data-pop x="112" y="262" width="176" height="62" fill="#9d968a"/>
+        <rect data-pop x="120" y="264" width="160" height="10" fill="#7fb2c4"/>
+        <g data-pop>
+          <line x1="214" y1="262" x2="300" y2="236" stroke="#c9a66b" stroke-width="4"/>
+          <rect x="200" y="255" width="18" height="12" fill="#c9a66b"/>
+          <line x1="236" y1="264" x2="318" y2="248" stroke="#c9a66b" stroke-width="4"/>
+          <rect x="222" y="258" width="18" height="12" fill="#c9a66b"/>
+        </g>
+        <ellipse class="ring" cx="186" cy="268" rx="6" ry="2" fill="none" stroke="#fff" stroke-width="1.5"/>
+        <line x1="20" y1="334" x2="380" y2="334" stroke="#1d1915" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="text">
+      <div class="eyebrow" data-up>Stop 3 <i>手水舎</i> Temizuya</div>
+      <h2 data-split>Wash before you meet the kami</h2>
+      <p class="lede" data-up>It's considered wrong to approach a kami while impure, so every shrine has a water basin for rinsing your hands and mouth.</p>
+      <ol class="steps" id="washSteps">
+        <li data-up>Take the ladle in your right hand and rinse your left.</li>
+        <li data-up>Switch hands and rinse your right.</li>
+        <li data-up>Pour water into your left hand and rinse your mouth.</li>
+        <li data-up>Tip the ladle so the last water runs down the handle.</li>
+      </ol>
+      <div class="model-chip" data-up>On the model: find the water pavilion</div>
+      <p class="src" data-up>Sources: BBC Religions, Tabimawari</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 SANDO -->
+<section class="stop flip" data-title="Sandō" id="sando">
+  <div class="kanji-bg">参道</div>
+  <div class="stop-inner">
+    <div class="art">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <g id="toro">
+            <rect x="-16" y="-8" width="32" height="8" fill="#8d867a"/>
+            <rect x="-6" y="-56" width="12" height="48" fill="#a39b8c"/>
+            <rect x="-14" y="-64" width="28" height="8" fill="#8d867a"/>
+            <rect x="-12" y="-90" width="24" height="26" fill="#a39b8c"/>
+            <rect x="-6" y="-84" width="12" height="14" fill="#f3b33d"/>
+            <path d="M-22 -90 L0 -108 L22 -90 Z" fill="#7d766b"/>
+          </g>
+        </defs>
+        <polygon data-pop points="178,70 222,70 350,392 50,392" fill="#dccfb4"/>
+        <g stroke="#b9aa8c" stroke-width="1.5">
+          <line x1="70" y1="350" x2="330" y2="350"/><line x1="92" y1="296" x2="308" y2="296"/>
+          <line x1="114" y1="244" x2="286" y2="244"/><line x1="134" y1="196" x2="266" y2="196"/>
+          <line x1="150" y1="154" x2="250" y2="154"/><line x1="163" y1="120" x2="237" y2="120"/>
+          <line x1="172" y1="92" x2="228" y2="92"/>
+        </g>
+        <g data-pop><g transform="translate(200 72) scale(.22)">
+          <path d="M14 50 Q200 22 386 50 L378 68 Q200 46 22 68 Z" fill="#1d1915" transform="translate(-200 -260)"/>
+          <g transform="translate(-200 -260)" fill="#c73a1f"><rect x="42" y="66" width="316" height="14"/><rect x="58" y="108" width="284" height="15"/><path d="M94 74 L118 74 L121 250 L91 250 Z"/><path d="M282 74 L306 74 L309 250 L279 250 Z"/></g></g>
+        </g>
+        <g data-pop><use href="#toro" transform="translate(34 380) scale(1.25)"/></g>
+        <g data-pop><use href="#toro" transform="translate(366 380) scale(1.25)"/></g>
+        <g data-pop><use href="#toro" transform="translate(92 270) scale(.85)"/></g>
+        <g data-pop><use href="#toro" transform="translate(308 270) scale(.85)"/></g>
+        <g data-pop><use href="#toro" transform="translate(134 184) scale(.55)"/></g>
+        <g data-pop><use href="#toro" transform="translate(266 184) scale(.55)"/></g>
+        <g data-pop><use href="#toro" transform="translate(158 128) scale(.35)"/></g>
+        <g data-pop><use href="#toro" transform="translate(242 128) scale(.35)"/></g>
+        <g class="glow" fill="#f3b33d" opacity=".35">
+          <circle cx="34" cy="285" r="22"/><circle cx="366" cy="285" r="22"/>
+          <circle cx="92" cy="205" r="15"/><circle cx="308" cy="205" r="15"/>
+          <circle cx="134" cy="142" r="10"/><circle cx="266" cy="142" r="10"/>
+        </g>
+        <g id="walker"><g transform="translate(130 372)">
+          <circle cx="0" cy="-46" r="9" fill="#1d1915"/>
+          <path d="M-10 -34 Q0 -38 10 -34 L13 0 L-13 0 Z" fill="#3a4a5a"/>
+        </g></g>
+      </svg>
+    </div>
+    <div class="text">
+      <div class="eyebrow" data-up>Stop 4 <i>参道</i> Sandō</div>
+      <h2 data-split>The path is part of the prayer</h2>
+      <p class="lede" data-up>The approach path is designed as a journey of sights and sounds that gets visitors ready to worship. It sometimes crosses a bridge over water, which is another step of purification.</p>
+      <ul class="facts">
+        <li data-up>Visitors are asked <b>not to walk down the middle</b> of the path.</li>
+        <li data-up>Tokyo's Omotesando shopping street was once the <b>approach to Meiji Jingū</b>.</li>
+      </ul>
+      <div class="model-chip" data-up>On the model: follow the path to the halls</div>
+      <p class="src" data-up>Sources: BBC Religions, RISE, Yang (2025)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 HAIDEN -->
+<section class="stop" data-title="Haiden" id="haiden">
+  <div class="kanji-bg">拝殿</div>
+  <div class="stop-inner">
+    <div class="art" id="haidenArt">
+      <svg viewBox="0 0 400 380" aria-hidden="true">
+        <rect id="haidenGlow" x="86" y="150" width="228" height="150" fill="#f3b33d" opacity="0"/>
+        <path data-pop d="M60 140 Q200 92 340 140 L304 104 Q200 80 96 104 Z" fill="#2b2520"/>
+        <path data-pop d="M8 192 Q200 148 392 192 L362 140 Q200 110 38 140 Z" fill="#1d1915"/>
+        <rect data-pop x="60" y="188" width="280" height="10" fill="#c73a1f"/>
+        <rect data-pop x="72" y="196" width="14" height="108" fill="#c73a1f"/>
+        <rect data-pop x="314" y="196" width="14" height="108" fill="#c73a1f"/>
+        <rect data-pop x="150" y="196" width="10" height="108" fill="#c73a1f"/>
+        <rect data-pop x="240" y="196" width="10" height="108" fill="#c73a1f"/>
+        <rect data-pop x="40" y="302" width="320" height="18" fill="#6b5a48"/>
+        <g id="bellG">
+          <line x1="200" y1="198" x2="200" y2="296" stroke="#c73a1f" stroke-width="6"/>
+          <line x1="200" y1="198" x2="200" y2="296" stroke="#f4ecdc" stroke-width="6" stroke-dasharray="6 6"/>
+          <circle cx="200" cy="210" r="15" fill="#b48a3c"/>
+          <rect x="193" y="222" width="14" height="4" fill="#8a6a2c"/>
+        </g>
+        <circle id="coin" cx="200" cy="322" r="7" fill="#d9b14d" opacity="0"/>
+        <g data-pop>
+          <rect x="152" y="320" width="96" height="42" fill="#7a5a3a"/>
+          <g stroke="#4e3824" stroke-width="3"><line x1="160" y1="324" x2="240" y2="324"/><line x1="160" y1="332" x2="240" y2="332"/><line x1="160" y1="340" x2="240" y2="340"/></g>
+        </g>
+        <g id="visitor">
+          <circle cx="322" cy="300" r="11" fill="#1d1915"/>
+          <path d="M309 314 Q322 308 335 314 L339 364 L305 364 Z" fill="#3a4a5a"/>
+        </g>
+        <line x1="10" y1="364" x2="390" y2="364" stroke="#1d1915" opacity=".3"/>
+      </svg>
+      <div class="ripple" id="ripple1"></div><div class="ripple" id="ripple2"></div>
+      <div class="pan" id="pan">パン</div>
+    </div>
+    <div class="text">
+      <div class="eyebrow" data-up>Stop 5 <i>拝殿</i> Haiden</div>
+      <h2 data-split>Try it: how to pray</h2>
+      <p class="lede" data-up>Visitors pray in front of the worship hall. The basic pattern is <b>nirei nihaku ichirei</b>: bow twice, clap twice, bow once. Press the button to go through each step.</p>
+      <div class="pray-dots" id="prayDots" data-up></div>
+      <div class="pray-card" data-up><h3 id="prayTitle">Ready?</h3><p id="prayDesc">Eight small steps. Tap "Next step" to begin.</p></div>
+      <button class="big-btn" id="prayBtn" data-up>Next step</button>
+      <p class="src" data-up>Sources: Jinja Honcho, RISE, Tabimawari</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 HONDEN -->
+<section class="stop flip" data-title="Honden" id="honden">
+  <div class="kanji-bg">本殿</div>
+  <div class="stop-inner">
+    <div class="art">
+      <svg viewBox="0 0 400 380" aria-hidden="true">
+        <ellipse class="aura" cx="200" cy="220" rx="170" ry="140" fill="#f3b33d" opacity=".12"/>
+        <rect data-pop x="70" y="300" width="260" height="16" fill="#8d867a"/>
+        <rect data-pop x="90" y="286" width="220" height="16" fill="#a39b8c"/>
+        <rect data-pop x="112" y="170" width="176" height="118" fill="#eadcbe" stroke="#1d1915" stroke-width="2"/>
+        <rect id="gapGlow" x="197" y="196" width="6" height="92" fill="#f3b33d"/>
+        <rect id="doorL" x="158" y="196" width="40" height="92" fill="#c73a1f" stroke="#1d1915" stroke-width="2"/>
+        <rect id="doorR" x="202" y="196" width="40" height="92" fill="#c73a1f" stroke="#1d1915" stroke-width="2"/>
+        <circle cx="192" cy="244" r="3" fill="#b48a3c"/><circle cx="208" cy="244" r="3" fill="#b48a3c"/>
+        <path data-pop d="M78 176 L200 98 L322 176 Z" fill="#4a3b2c"/>
+        <g data-pop stroke="#1d1915" stroke-width="6" stroke-linecap="round">
+          <line x1="86" y1="150" x2="122" y2="80"/><line x1="122" y1="150" x2="86" y2="80"/>
+          <line x1="278" y1="150" x2="314" y2="80"/><line x1="314" y1="150" x2="278" y2="80"/>
+        </g>
+        <g data-pop fill="#b48a3c"><rect x="150" y="110" width="18" height="10"/><rect x="191" y="98" width="18" height="10"/><rect x="232" y="110" width="18" height="10"/></g>
+        <g stroke="#6b5a48" stroke-width="6">
+          <line x1="40" y1="316" x2="40" y2="360"/><line x1="80" y1="316" x2="80" y2="360"/><line x1="120" y1="316" x2="120" y2="360"/>
+          <line x1="280" y1="316" x2="280" y2="360"/><line x1="320" y1="316" x2="320" y2="360"/><line x1="360" y1="316" x2="360" y2="360"/>
+          <line x1="30" y1="324" x2="130" y2="324"/><line x1="270" y1="324" x2="370" y2="324"/>
+        </g>
+      </svg>
+    </div>
+    <div class="text">
+      <div class="eyebrow" data-up>Stop 6 <i>本殿</i> Honden</div>
+      <h2 data-split>The hidden home of the kami</h2>
+      <p class="lede" data-up>Behind the worship hall is the main sanctuary, where the kami lives. Its presence is marked by a sacred object called a <b>shintai</b>: perhaps a mirror, a sword or a stone.</p>
+      <ul class="facts">
+        <li data-up>Shrines almost never have <b>statues of the kami</b>, unlike Buddhist temples.</li>
+        <li data-up>Some shintai have been <b>wrapped for centuries</b>, so nobody knows exactly what they are.</li>
+      </ul>
+      <button class="big-btn ghost" id="doorBtn" data-up>Try to open the doors</button>
+      <div class="honden-msg" id="hondenMsg"><b>Closed.</b> Only priests may enter the honden. The shintai stays hidden, and that hiddenness is part of what makes it sacred.</div>
+      <p class="src" data-up>Sources: BBC Religions, Tabimawari, japan-guide</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 SHIMENAWA -->
+<section class="stop" data-title="Shimenawa" id="shimenawa">
+  <div class="kanji-bg">注連縄</div>
+  <div class="stop-inner">
+    <div class="art">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <path data-pop d="M150 400 L156 20 L244 20 L250 400 Z" fill="#6e5640"/>
+        <g stroke="#56422f" stroke-width="3" fill="none"><path d="M175 40 Q170 140 178 240 T172 390"/><path d="M222 30 Q230 150 220 260 T226 390"/></g>
+        <g data-pop>
+          <circle cx="146" cy="44" r="48" fill="#5d7449"/><circle cx="206" cy="18" r="56" fill="#6a8352"/>
+          <circle cx="264" cy="46" r="46" fill="#5d7449"/><circle cx="200" cy="66" r="40" fill="#4c6239"/>
+        </g>
+        <g fill="#fffdf6" stroke="rgba(0,0,0,.22)" stroke-width="1" stroke-linejoin="miter">
+          <path class="shide-s" d="M138 186 h14 v20 h10 v20 h-10 v20 h10 v20 h-14 v-20 h-10 v-20 h10 v-20 h-10 z"/>
+          <path class="shide-s" d="M188 191 h14 v20 h10 v20 h-10 v20 h10 v20 h-14 v-20 h-10 v-20 h10 v-20 h-10 z"/>
+          <path class="shide-s" d="M238 186 h14 v20 h10 v20 h-10 v20 h10 v20 h-14 v-20 h-10 v-20 h10 v-20 h-10 z"/>
+        </g>
+        <path data-draw d="M96 168 Q200 214 304 168" stroke="#c9ad74" stroke-width="28" fill="none" stroke-linecap="round"/>
+        <path class="twist" d="M96 168 Q200 214 304 168" stroke="#a1824a" stroke-width="28" fill="none" stroke-dasharray="7 11"/>
+      </svg>
+    </div>
+    <div class="text">
+      <div class="eyebrow" data-up>Stop 7 <i>注連縄</i> Shimenawa</div>
+      <h2 data-split>The rope that says "sacred"</h2>
+      <p class="lede" data-up>A thick rope of twisted straw with white zigzag paper strips (<b>shide</b>) marks anything sacred: gates, trees, rocks, even mountains.</p>
+      <ul class="facts">
+        <li data-up>A shrine doesn't need a building. <b>Trees, rocks and waterfalls</b> can be sacred too.</li>
+        <li data-up>Shrines are often called <b>guardian forests</b> (chinju no mori).</li>
+        <li data-up>Sumo's top wrestlers, the <b>yokozuna</b>, wear a similar rope in ceremonies.</li>
+      </ul>
+      <div class="model-chip" data-up>On the model: look for rope on a tree or gate</div>
+      <p class="src" data-up>Sources: japan-guide, BBC Religions, Jinja Honcho</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 OMIKUJI + EMA -->
+<section class="stop" data-title="Fortunes &amp; wishes" id="play">
+  <div class="kanji-bg">絵馬</div>
+  <div style="width:100%">
+    <div class="wide" style="margin-bottom:34px">
+      <div class="eyebrow" data-up>Stop 8 <i>御神籤 · 絵馬</i> Omikuji &amp; Ema</div>
+      <h2 data-split>Draw a fortune, leave a wish</h2>
+    </div>
+    <div class="play">
+      <div class="panel" data-up>
+        <h3>Omikuji</h3>
+        <p>Paper fortunes run from <b>daikichi</b> (great good luck) to <b>daikyō</b> (great bad luck). If yours is bad, tie it to a branch to leave the bad luck behind.</p>
+        <div class="kuji-stage">
+          <div class="kuji-box" id="kujiBox"><div class="kuji-stick" id="kujiStick"></div><div class="kuji-body"><span>御神籤</span></div></div>
+          <div class="fortune" id="fortune"><div class="fk" id="fk">吉</div><div class="fr" id="fr">Kichi</div><p id="fm">Good luck</p></div>
+        </div>
+        <div class="branch" id="branch"><small id="knotCount">Tied fortunes: 0</small></div>
+        <div class="kuji-actions">
+          <button class="big-btn" id="kujiBtn">Shake the box</button>
+          <button class="big-btn ghost" id="tieBtn" style="display:none">Tie it to the branch</button>
+        </div>
+      </div>
+      <div class="panel" data-up>
+        <h3>Ema</h3>
+        <p>Visitors write wishes on small wooden plaques and hang them at the shrine. Most wish for health, exams, business, love or money. Add yours.</p>
+        <form class="ema-form" id="emaForm">
+          <input id="emaInput" maxlength="40" placeholder="Write your wish…" autocomplete="off" aria-label="Your wish">
+          <button class="big-btn" type="submit">Hang it</button>
+        </form>
+        <div class="ema-board" id="emaBoard"></div>
+      </div>
+    </div>
+    <p class="src wide" data-up>Sources: japan-guide, Tabimawari</p>
+  </div>
+</section>
+
+<!-- 9 WHY IT MATTERS -->
+<section class="stop" data-title="Why it matters" id="matters">
+  <div class="kanji-bg">意味</div>
+  <div class="wide">
+    <div class="eyebrow" data-up>Stop 9 <i>意味</i> Cultural significance</div>
+    <h2 data-split>Why shrines still matter</h2>
+    <div class="stats">
+      <div class="stat" data-up><div class="n" data-count="80000" data-pre="~">0</div><div class="l">shrines across Japan</div></div>
+      <div class="stat" data-up><div class="n" data-count="10" data-pre="~" data-suf="M">0</div><div class="l">visitors a year to Ise Jingū</div></div>
+      <div class="stat" data-up><div class="n" data-count="1000" data-suf="+">0</div><div class="l">festivals a year at Ise</div></div>
+      <div class="stat" data-up><div class="n" data-count="1946">0</div><div class="l">Jinja Honcho founded</div></div>
+    </div>
+    <div class="cards">
+      <div class="card" data-up><div class="k">自然</div><h4>Nature</h4><p>Kami live in mountains, rivers and trees, so shrines keep a sacred link between people and the land.</p></div>
+      <div class="card" data-up><div class="k">人生</div><h4>Life events</h4><p>Babies are blessed, children visit at 3, 5 and 7, couples marry. Death is seen as impure, so funerals go to Buddhism.</p></div>
+      <div class="card" data-up><div class="k">祭</div><h4>Community</h4><p>Every district has its local shrine, and festivals (matsuri) bring the whole neighbourhood together.</p></div>
+      <div class="card" data-up><div class="k">道</div><h4>Identity</h4><p>Most people who practise Shinto say they have no religion. It's about belonging and tradition more than belief.</p></div>
+    </div>
+    <p class="src" data-up>Sources: Yang (2025) citing Britannica, Jinja Honcho, japan-guide, BBC Religions, Uitermarkt (2025)</p>
+  </div>
+</section>
+
+<!-- 10 TIMELINE -->
+<section class="stop flip" data-title="Through time" id="timeline">
+  <div class="kanji-bg">歴史</div>
+  <div class="wide">
+    <div class="eyebrow" data-up>Stop 10 <i>歴史</i> History</div>
+    <h2 data-split>Shrines through time</h2>
+    <div class="tl" id="tl">
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="y">500s</div><p>Buddhism arrives. The two traditions blend for over a thousand years.</p></div>
+      <div class="tl-item"><div class="y">903</div><p>Scholar Sugawara Michizane dies. He is later honoured as Tenjin, kami of learning.</p></div>
+      <div class="tl-item"><div class="y">1600</div><p>Tokugawa Ieyasu prays at Kanda Shrine before the Battle of Sekigahara.</p></div>
+      <div class="tl-item"><div class="y">1616</div><p>Kanda becomes guardian shrine of Edo (now Tokyo).</p></div>
+      <div class="tl-item"><div class="y">1868</div><p>State Shinto: shrines ranked and state-funded; Buddhist elements removed.</p></div>
+      <div class="tl-item"><div class="y">1923</div><p>The Great Kantō Earthquake damages Kanda Shrine.</p></div>
+      <div class="tl-item"><div class="y">1945</div><p>The Shinto Directive separates Shinto from the state.</p></div>
+      <div class="tl-item"><div class="y">1946</div><p>Jinja Honcho founded to support shrines without state money.</p></div>
+      <div class="tl-item"><div class="y">Today</div><p>Stamp collecting (goshuin), anime fans and tourists bring new visitors.</p></div>
+    </div>
+    <p class="src" data-up>Sources: RISE, japan-guide, Yang (2025), Uitermarkt (2025), Jinja Honcho</p>
+  </div>
+</section>
+
+<!-- OUTRO -->
+<section class="stop outro" data-title="The way" id="outro">
+  <div class="kanji-bg">道</div>
+  <div class="wide">
+    <blockquote data-split>Shinto is something that you do, rather than something that you are.</blockquote>
+    <cite data-up>Jinja Honcho, Association of Shinto Shrines</cite>
+    <button class="big-btn" id="againBtn" data-up>Walk the path again</button>
+    <div class="sources" data-up>
+      Sources:
+      <a href="https://www.jinjahoncho.or.jp/en/" target="_blank" rel="noopener">Jinja Honcho</a> ·
+      <a href="https://www.bbc.co.uk/religion/religions/shinto/places/shrines_1.shtml" target="_blank" rel="noopener">BBC Religions</a> ·
+      <a href="https://www.japan-guide.com/e/e2059.html" target="_blank" rel="noopener">japan-guide</a> ·
+      <a href="https://www.tabimawari.com/jinja-shinto-shrine" target="_blank" rel="noopener">Tabimawari</a> ·
+      <a href="https://rise-corp.tokyo/pages/knowing-about-jinja-shrines" target="_blank" rel="noopener">RISE Corp</a> ·
+      <a href="https://www.olivierrobert.net/post/japan-jingu-taisha-jinja-the-hierarchy-of-shinto-shrines" target="_blank" rel="noopener">Olivier Robert</a> ·
+      <a href="https://scholarworks.uni.edu/cgi/viewcontent.cgi?article=2013&context=hpt" target="_blank" rel="noopener">Uitermarkt (2025)</a> ·
+      <a href="https://www.researchgate.net/publication/389667568_Shintoism_and_Rituals_-_The_Combination_of_Japanese_Culture_and_History" target="_blank" rel="noopener">Yang (2025)</a>
+    </div>
+  </div>
+</section>
+
+<script src="exhibit.js"></script>
+<script src="maximal-fx.js"></script>
+<script src="maximal-play.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>
